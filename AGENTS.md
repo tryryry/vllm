@@ -3,6 +3,10 @@
 > These instructions apply to **all** AI-assisted contributions to `vllm-project/vllm`.
 > Breaching these guidelines can result in automatic banning.
 
+## AI infrastructure exercises
+
+On the `practice/ai-infra-exercises` branch, read [the exercise tutoring guide](learning/ai_infra/exercises/AGENTS.md) when a request concerns an exercise in that directory, including reviews and explanations from the repository root.
+
 ## 1. Contribution Policy (Mandatory)
 
 ### Duplicate-work checks
