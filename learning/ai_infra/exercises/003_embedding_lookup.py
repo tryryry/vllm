@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-
+import torch
 from torch import Tensor
 
 
@@ -14,4 +14,9 @@ from torch import Tensor
 def embedding_lookup(
     weight: Tensor, token_ids: Tensor, padding_idx: int | None = None
 ) -> Tensor:
-    raise NotImplementedError
+    out = weight[token_ids]
+    if padding_idx is not None:
+        mask = token_ids != padding_idx
+        mask = mask.unsqueeze(-1)
+        out = torch.where(mask, out, 0)
+    return out

@@ -10,10 +10,17 @@ from torch import Tensor
 #   flatten_heads: [B, H, S, D] -> [B, S, H * D]
 #       先换轴再合并，输出须连续。
 # 思考题：在注释中解释为什么换轴后通常不能直接用 view() 合并 H 和 D。
+# 换轴只改变stride，不移动数据
+# 所以无法满足 stride[前一个元素H] = stride[后一个元素D] * size[后一个元素D]
 # ============================================================
 def bshd_to_bhsd(x: Tensor) -> Tensor:
-    raise NotImplementedError
+    x = x.transpose(1, 2)
+    return x
 
 
 def flatten_heads(x: Tensor) -> Tensor:
-    raise NotImplementedError
+    B, H, S, D = x.shape
+    x = x.transpose(1, 2)
+    x = x.contiguous()
+    x = x.reshape(B, S, H * D)
+    return x
